@@ -1,0 +1,52 @@
+{# base.html — umumiy shablon (TZ 9-bo'lim). Skelet TAYYOR. #}
+{# TODO (QADAM 9): pastdagi navbar linklari {% comment %} blok ichida.       #}
+{# QADAM 4-8 tugagach, {% comment %} va {% endcomment %} QATORLARINI         #}
+{# O'CHIRING — linklar ochiladi. NAMUNA va tartib: README -> QADAM 9.        #}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Student Portal{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <nav class="navbar">
+        <a class="brand" href="{% url 'home' %}">Student Portal</a>
+        <div class="nav-links">
+            <a href="{% url 'home' %}">Home</a>
+
+            {% comment %}
+            {% if user.is_authenticated %}
+                <a href="{% url 'course_list' %}">Courses</a>
+
+                {% if perms.courses.add_course %}
+                    <a href="{% url 'course_create' %}">Create Course</a>
+                {% endif %}
+
+                <a href="{% url 'profile' %}">Profile</a>
+
+                <form action="{% url 'logout' %}" method="post" class="logout-form">
+                    {% csrf_token %}
+                    <button type="submit">Logout</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'register' %}">Register</a>
+            {% endif %}
+            {% endcomment %}
+        </div>
+    </nav>
+
+    <main class="container">
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}<li>{{ message }}</li>{% endfor %}
+            </ul>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

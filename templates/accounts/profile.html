@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>Mening profilim</h1>
+
+    {#
+      TODO (QADAM 6): request.user ma'lumotlarini chiqaring (TZ 4-bo'lim).
+      NAMUNA: README -> QADAM 6.
+      Ko'rsatilishi SHART bo'lgan maydonlar:
+        Username, Email, First name, Last name, Phone number, Role, Date joined
+      Maslahat: {{ user.username }}, {{ user.email }}, {{ user.role }} ...
+    #}
+
+    <h2>Profile</h2>
+    <p>{{ request.user.email }}</p>
+    <p>{{ request.user.role }}</p>
+
+</div>
+{% endblock %}

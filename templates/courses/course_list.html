@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Courses</h1>
+
+<a href="{% url 'course_create' %}" class="btn btn-success">+ Create Course</a>
+
+<hr>
+
+{% if courses %}
+
+    {% for course in courses %}
+        <div>
+            <h3>{{ course.title }}</h3>
+            <p>{{ course.description }}</p>
+            <small>{{ course.created_by }}</small>
+        </div>
+    {% endfor %}
+
+{% else %}
+    <p>No courses yet</p>
+{% endif %}
+
+{% endblock %}

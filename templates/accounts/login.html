@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<div class="card form-card">
+    <h1>Tizimga kirish</h1>
+
+    <h2>Login</h2>
+
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Login</button>
+    </form>
+
+    {#
+      TODO (QADAM 5): login formasini yozing. NAMUNA: README -> QADAM 5.
+        [ ] form.errors bo'lsa xato xabarini ko'rsating
+        [ ] <form method="post"> + csrf_token + form.as_p + tugma
+        [ ] pastda password_reset va register sahifalariga havolalar
+      (LoginView formani o'zi beradi — siz faqat chizasiz.)
+    #}
+
+</div>
+{% endblock %}

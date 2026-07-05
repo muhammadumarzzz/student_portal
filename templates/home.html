@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Home - Student Portal{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>Student Portal</h1>
+    <p>Django Authentication, Authorization va Custom User Model — uy vazifasi.</p>
+    <p>Loyihani <b>README.md</b> dagi QADAM'lar bo'yicha bosqichma-bosqich quring.</p>
+    {% if user.is_authenticated %}
+        <p>Xush kelibsiz, <b>{{ user.username }}</b>!</p>
+    {% endif %}
+    <h1>Welcome {{ request.user.username }}</h1>
+    <p>Your role: {{ request.user.role }}</p>
+
+    <a href="/accounts/logout/">Logout</a>
+    
+    <h1>Courses Home Page</h1>
+
+    <p>Welcome {{ request.user.username }}</p>
+    <p>Role: {{ request.user.role }}</p>
+
+    <a href="/accounts/logout/">Logout</a>
+</div>
+{% endblock %}
