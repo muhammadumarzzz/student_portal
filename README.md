@@ -620,4 +620,5 @@ Barcha POST formalarda `{% csrf_token %}`. `DEBUG=True` faqat development.
 GitHub repository: README.md, requirements.txt, manage.py, app'lar,
 templates, static — hammasi shu tuzilmada.
 #   s t u d e n t _ p o r t a l  
+ #   s t u d e n t _ p o r t a l  
  
